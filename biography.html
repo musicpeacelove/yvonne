@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biography | Yvonne Zhang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green-tint: rgba(84, 148, 82, 0.36);
+            --green-card: rgba(78, 138, 76, 0.55);
+            --green-card-border: rgba(226, 240, 224, 0.32);
+            --text-dark: #1d301d;
+            --title-light: rgba(242, 246, 240, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background:
+                linear-gradient(var(--green-tint), rgba(66, 120, 64, 0.42)),
+                url('park.jpg') center center / cover fixed no-repeat;
+        }
+
+        /* ==================== 右上角個人 Logo ==================== */
+        .corner-logo {
+            position: fixed;
+            top: 1.4rem;
+            right: 1.8rem;
+            z-index: 200;
+            display: block;
+            width: 46px;
+            height: auto;
+            opacity: 0.92;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .corner-logo:hover {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        }
+
+        /* ==================== 返回首頁列 ==================== */
+        .back-bar {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 1.5rem 3.2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            color: var(--title-light);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            background: rgba(29, 48, 29, 0.35);
+            backdrop-filter: blur(4px);
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(29, 48, 29, 0.6);
+            transform: translateX(-3px);
+        }
+
+        /* ==================== 主內容雙欄排版 ==================== */
+        .bio-wrapper {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 2.2rem 3.2rem 3.2rem;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bio-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.4rem;
+            align-items: start;
+        }
+
+        .left-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .bio-box {
+            background: var(--green-card);
+            border: 1px solid var(--green-card-border);
+            border-radius: 12px;
+            padding: 1.5rem 1.75rem;
+            box-shadow: 0 12px 28px rgba(18, 36, 18, 0.14);
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
+        }
+
+        .bio-box p {
+            font-size: 0.82rem;
+            line-height: 1.6;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.85rem;
+        }
+
+        .bio-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ==================== 右下角 Biography 大標題 ==================== */
+        .bio-footer-title {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2.2rem;
+        }
+
+        .bio-footer-title h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2rem, 3.6vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: var(--title-light);
+            text-shadow: 0 3px 16px rgba(15, 30, 15, 0.25);
+        }
+
+        /* ==================== 逐漸顯現動畫 ==================== */
+        .fade-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .fade-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bio-box.is-visible p {
+            animation: textFadeIn 0.85s ease both;
+        }
+
+        .bio-box.is-visible p:nth-child(2) {
+            animation-delay: 0.18s;
+        }
+
+        .bio-box.is-visible p:nth-child(3) {
+            animation-delay: 0.34s;
+        }
+
+        @keyframes textFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== 手機／平板響應式設定 ==================== */
+        @media (max-width: 900px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .corner-logo {
+                top: 1rem;
+                right: 1.1rem;
+                width: 38px;
+            }
+
+            .back-bar {
+                padding: 1.2rem 1.4rem 0;
+            }
+
+            .bio-wrapper {
+                padding: 1.5rem 1.4rem 2.5rem;
+            }
+
+            .bio-columns {
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+
+            .left-stack {
+                gap: 1.4rem;
+            }
+
+            .bio-box {
+                padding: 1.25rem 1.35rem;
+            }
+
+            .bio-box p {
+                font-size: 0.78rem;
+            }
+
+            .bio-footer-title {
+                justify-content: flex-start;
+                margin-top: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 右上角 Logo -->
+    <a href="index.html" class="corner-logo" aria-label="Yvonne Zhang Home">
+        <img src="logo.png" alt="YJ Logo">
+    </a>
+
+    <header class="back-bar">
+        <a href="index.html" class="back-link">← Home</a>
+    </header>
+
+    <main class="bio-wrapper">
+        <div class="bio-columns">
+            <!-- 左側兩段綠底文字框 -->
+            <div class="left-stack">
+                <section class="bio-box fade-reveal" data-delay="80">
+                    <p>Yvonne Zhang Yang is currently studying at the Hong Kong Academy for Performing Arts. She studied under Pro. Hou DongLei. Her violin journey began at the age of three under the guidance of Professor Lin Yaoji of the Central Conservatory of Music. By age four, she formally began studying with Professor Lin's distinguished disciple, Dr. Gu Wenlei, who serves as an Associate Professor of hMusic at the Lawrence University Conservatory of Music.</p>
+                    <p>Whilst at secondary school, she decided to challenge viola which is an instrument more challenging to make beautiful sounds and techniques. So she enrolled at the Secondary School Affiliated to the Xinghai Conservatory of Music in China, where I began studying the viola under Prof. Hou in 2020.</p>
+                </section>
+
+                <section class="bio-box fade-reveal" data-delay="260">
+                    <p>Between 2022 and 2023, Yvonne was accepted by the Royal Academy of Music in Birmingham, the Royal Academy of Music in London and the Hong Kong Academy for Performing Arts, receiving a 'scholarship' and a 'Captioned Scholarship' (a full scholarship covering tuition fees, accommodation and living expenses) respectively.</p>
+                </section>
+            </div>
+
+            <!-- 右側履歷與比賽／樂團經歷綠底文字框 -->
+            <section class="bio-box fade-reveal" data-delay="180">
+                <p>Yvonne Zhang has won numerous prize in viola competitions over the past years since she chose to learn viola. Just one year after she began learning the viola, she won First Prize (outstanding performance) in Stringed Music • Middle School (Professional) of Prokofiev International Music Competition in 2021.</p>
+                <p>She subsequently won prizes at the MingClassics Competition and the GLOBAL MUSICIANS' LEAGUE INTERNATIONAL COMPETITION (GML) in Switzerland, and attended the GML International Music Summer School as a prize-winner.</p>
+                <p>Yvonne is currently a member of the HKAPA Academy Symphony Orchestra (ASO), where she serves as co-principal viola. She also serves as co-principal viola in the Academy's 2025 musical and opera orchestras. In the summer of 2025, she was awarded the Zenaida Piontkovsky Memorial Scholarship by the Berlin Opera Academy, enabling her to attend the BOA summer school tuition-free and serve as co-principal in the opera orchestra.</p>
+            </section>
+        </div>
+
+        <div class="bio-footer-title fade-reveal" data-delay="360">
+            <h1>Biography</h1>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const items = document.querySelectorAll('.fade-reveal');
+
+            const showItem = (el) => {
+                const delay = Number(el.getAttribute('data-delay') || 0);
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, delay);
+            };
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            showItem(entry.target);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+
+                items.forEach((el) => observer.observe(el));
+            } else {
+                items.forEach(showItem);
+            }
+        })();
+    </script>
+
+</body>
+</html>

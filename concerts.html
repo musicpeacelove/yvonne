@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viola Recital | Yvonne Zhang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brown-ink: #3b271c;
+            --brown-muted: #5c4030;
+            --cream-surface: rgba(251, 248, 243, 0.88);
+            --cream-solid: #fbf8f3;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            min-height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--brown-ink);
+            overflow-x: hidden;
+        }
+
+        /* ==================== 語言切換淡出淡入動畫 ==================== */
+        [data-i18n] {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .lang-fading [data-i18n] {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+
+        /* ==================== 固定背景照片（自行導入 concert-bg.jpg） ==================== */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: url('concert-bg.jpg') center center / cover no-repeat;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(246, 241, 233, 0.44);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            pointer-events: none;
+        }
+
+        /* ==================== 頂部導覽列 ==================== */
+        .top-bar {
+            position: fixed;
+            top: 1.1rem;
+            left: 1.4rem;
+            right: 1.4rem;
+            z-index: 200;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+        .back-home-btn,
+        .lang-switcher {
+            pointer-events: auto;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(251, 248, 243, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.3px solid var(--brown-ink);
+            border-radius: 999px;
+            padding: 0.38rem 0.9rem;
+            text-decoration: none;
+            color: var(--brown-ink);
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .back-home-btn:hover {
+            background: var(--brown-ink);
+            color: var(--cream-solid);
+        }
+
+        .top-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(251, 248, 243, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.3px solid var(--brown-ink);
+            border-radius: 999px;
+            padding: 0.18rem 0.32rem;
+            gap: 0.12rem;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--brown-ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.22rem 0.5rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover {
+            background: rgba(59, 39, 28, 0.1);
+        }
+        .lang-btn.active {
+            background: var(--brown-ink);
+            color: var(--cream-solid);
+        }
+
+        /* 純展示 Logo，無跳轉、無點擊效果 */
+        .corner-logo {
+            display: block;
+            width: 42px;
+            height: auto;
+            opacity: 0.94;
+            pointer-events: none;
+            user-select: none;
+        }
+        .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==================== 主容器 ==================== */
+        .page-wrapper {
+            min-height: 100vh;
+            padding: 5rem 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==================== 橫屏 & 桌面版：左雙照片（上 3:4 + 下補齊高度）+ 右圓角點點節目單 ==================== */
+        .recital-spread {
+            width: 100%;
+            max-width: 1140px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 1.8rem;
+            align-items: stretch;
+        }
+
+        /* 左側照片直欄：上下兩張照片共同填滿與右側節目單完全相同的總高度 */
+        .left-photos-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            height: 100%;
+        }
+
+        /* 第一張照片：保持原版 3:4 比例 */
+        .photo-top {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            flex-shrink: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(59, 39, 28, 0.16);
+            background: rgba(251, 248, 243, 0.65);
+        }
+        .photo-top img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* 第二張照片：自動填滿剩餘高度差，確保底邊與右側節目單 100% 對齊 */
+        .photo-bottom {
+            position: relative;
+            width: 100%;
+            flex: 1 1 auto;
+            min-height: 140px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(59, 39, 28, 0.16);
+            background: rgba(251, 248, 243, 0.65);
+        }
+        .photo-bottom img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* 右側節目單：圓角卡片 + 點點邊框 + 深棕色文字 */
+        .right-program-card {
+            background: var(--cream-surface);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 22px;
+            border: 2.5px dotted var(--brown-ink);
+            padding: 2.2rem 2.3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 14px 34px rgba(59, 39, 28, 0.12);
+        }
+
+        /* 節目單頂部標題與時間 */
+        .program-header {
+            text-align: center;
+            border-bottom: 1.5px dotted var(--brown-ink);
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.35rem;
+        }
+        .recital-kicker {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--brown-muted);
+            margin-bottom: 0.35rem;
+        }
+        .recital-title {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: clamp(1.8rem, 2.9vw, 2.55rem);
+            font-weight: 700;
+            line-height: 1.12;
+            color: var(--brown-ink);
+            margin-bottom: 0.65rem;
+        }
+        .recital-datetime {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--brown-ink);
+            padding: 0.24rem 0.85rem;
+            border-top: 1px dotted var(--brown-ink);
+            border-bottom: 1px dotted var(--brown-ink);
+        }
+
+        /* 曲目清單 */
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+        .program-piece {
+            text-align: left;
+        }
+        .composer-line {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--brown-ink);
+            line-height: 1.25;
+        }
+        .piece-title {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-style: italic;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--brown-ink);
+            line-height: 1.38;
+            margin-top: 0.14rem;
+        }
+        .movement-list {
+            list-style: none;
+            margin-top: 0.3rem;
+            padding-left: 1.05rem;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--brown-muted);
+            line-height: 1.42;
+        }
+
+        /* ==================== 電子票務資訊區塊（無底色、無箭頭純文字連結） ==================== */
+        .eticket-box {
+            margin-top: 1.45rem;
+            padding: 0.95rem 1.1rem;
+            border: 1.5px dotted var(--brown-ink);
+            border-radius: 14px;
+            background: rgba(59, 39, 28, 0.04);
+            text-align: center;
+        }
+        .eticket-note {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            line-height: 1.45;
+            color: var(--brown-ink);
+            margin-bottom: 0.45rem;
+        }
+        .eticket-link {
+            display: inline-block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--brown-ink);
+            background: transparent;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: opacity 0.2s ease;
+        }
+        .eticket-link:hover {
+            opacity: 0.68;
+        }
+
+        /* 節目單底部裝飾與導覽 */
+        .program-footer {
+            margin-top: 1.25rem;
+            padding-top: 0.9rem;
+            border-top: 1.5px dotted var(--brown-ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .program-footer a {
+            text-decoration: none;
+            color: var(--brown-ink);
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.04rem;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+        .program-footer a:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .ornament-dots {
+            letter-spacing: 0.25em;
+            color: var(--brown-muted);
+            font-size: 0.85rem;
+            user-select: none;
+        }
+
+        /* ==================== 繁體中文字級微調 ==================== */
+        html[lang="zh-Hant"] .recital-title {
+            font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+        }
+        html[lang="zh-Hant"] .piece-title {
+            font-style: normal;
+            font-size: 0.96rem;
+        }
+
+        /* ==================== 手機「橫屏 (Landscape)」微調 ==================== */
+        @media (orientation: landscape) and (max-width: 960px) {
+            .page-wrapper {
+                padding: 4.2rem 1.2rem 2rem;
+            }
+            .recital-spread {
+                grid-template-columns: 0.85fr 1.15fr;
+                gap: 1.15rem;
+            }
+            .left-photos-column {
+                gap: 0.8rem;
+            }
+            .photo-top, .photo-bottom {
+                border-radius: 14px;
+            }
+            .right-program-card {
+                padding: 1.45rem 1.5rem;
+                border-radius: 18px;
+            }
+            .recital-title {
+                font-size: 1.58rem;
+            }
+            .recital-datetime {
+                font-size: 0.96rem;
+            }
+            .composer-line {
+                font-size: 1.05rem;
+            }
+            .piece-title {
+                font-size: 0.93rem;
+            }
+            .movement-list {
+                font-size: 0.88rem;
+            }
+            .eticket-note {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ==================== 「豎屏 (Portrait)」：自動裁成 1:1 正方形照片 + 下方圓角點點邊框節目單 ==================== */
+        @media (orientation: portrait) {
+            .top-bar {
+                top: 0.9rem;
+                left: 0.9rem;
+                right: 0.9rem;
+            }
+            .corner-logo {
+                width: 36px;
+            }
+            .page-wrapper {
+                padding: 4.8rem 1.2rem 2.5rem;
+            }
+            .recital-spread {
+                max-width: 560px;
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+            .photo-top {
+                aspect-ratio: 1 / 1;
+                width: 100%;
+                border-radius: 18px;
+            }
+            .photo-bottom {
+                display: none;
+            }
+            .right-program-card {
+                padding: 1.85rem 1.55rem;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部固定導覽列 -->
+    <header class="top-bar">
+        <a href="index.html" class="back-home-btn">
+            <span>←</span>
+            <span data-i18n="backHome">Home</span>
+        </a>
+
+        <div class="top-right-controls">
+            <div class="lang-switcher" role="group" aria-label="Language Switcher">
+                <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">繁</button>
+                <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
+            </div>
+
+            <div class="corner-logo">
+                <img src="logo.png" alt="YJ Logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="recital-spread">
+
+            <!-- 左側雙照片直欄（橫屏上圖 3:4 + 下圖補齊高度差，底邊與右側節目單 100% 切齊） -->
+            <div class="left-photos-column">
+                <div class="photo-top">
+                    <img src="concert-photo.jpg" alt="Yvonne Zhang Viola Recital">
+                </div>
+                <div class="photo-bottom">
+                    <img src="concert-photo-2.jpg" alt="Yvonne Zhang Viola Recital Detail">
+                </div>
+            </div>
+
+            <!-- 右側圓角點點邊框節目單（深棕色文字） -->
+            <section class="right-program-card">
+                <div>
+                    <div class="program-header">
+                        <div class="recital-kicker" data-i18n="recitalKicker">✦ VIOLA RECITAL PROGRAMME</div>
+                        <h1 class="recital-title" data-i18n="recitalTitle">Yvonne Zhang · Viola</h1>
+                        <div class="recital-datetime">May 18th, 2026 &nbsp;|&nbsp; 17:30 – 18:20</div>
+                    </div>
+
+                    <div class="program-list">
+
+                        <!-- 曲目 1：Paul Hindemith -->
+                        <div class="program-piece">
+                            <div class="composer-line">Paul Hindemith (1895–1963)</div>
+                            <div class="piece-title">Sonata for Viola and Piano in F Major, Op. 11, No. 4 (1919)</div>
+                            <ul class="movement-list">
+                                <li>I. Fantasie: Ruhig</li>
+                                <li>II. Thema mit Variationen</li>
+                                <li>III. Finale (mit Variationen)</li>
+                            </ul>
+                        </div>
+
+                        <!-- 曲目 2：Henryk Wieniawski -->
+                        <div class="program-piece">
+                            <div class="composer-line">Henryk Wieniawski (1835–1880)</div>
+                            <div class="piece-title">Étude-Caprice in A Major, Op. 10, No. 4 ("Le Staccato") from L'École moderne (1854) (Transcribed for Viola)</div>
+                        </div>
+
+                        <!-- 曲目 3：Niccolò Paganini -->
+                        <div class="program-piece">
+                            <div class="composer-line">Niccolò Paganini (1782–1840)</div>
+                            <div class="piece-title">Variations on a Theme by Rossini (Transcribed for Viola and Piano by Milton Katims)</div>
+                        </div>
+
+                        <!-- 曲目 4：Wolfgang Amadeus Mozart -->
+                        <div class="program-piece">
+                            <div class="composer-line">Wolfgang Amadeus Mozart (1756–1791)</div>
+                            <div class="piece-title">Sinfonia Concertante in E-flat Major for Violin, Viola and Orchestra, K. 364 (1779)</div>
+                            <ul class="movement-list">
+                                <li>I. Allegro maestoso</li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- 電子票務資訊與無底色純文字連結 -->
+                    <div class="eticket-box">
+                        <p class="eticket-note" data-i18n="eticketNote">E-tickets will be available for registration 24 hours before the start of the performance via the Academy e-Ticketing System</p>
+                        <a href="https://eticket.hkapa.edu" target="_blank" rel="noopener" class="eticket-link">https://eticket.hkapa.edu</a>
+                    </div>
+                </div>
+
+                <!-- 底部頁面導覽（已串接 design.html） -->
+                <div class="program-footer">
+                    <a href="repertoire.html" data-i18n="prevPage">← Repertoire</a>
+                    <span class="ornament-dots">• • •</span>
+                    <a href="design.html" data-i18n="nextPage">my.es.mi →</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            en: {
+                backHome: "Home",
+                recitalKicker: "✦ VIOLA RECITAL PROGRAMME",
+                recitalTitle: "Yvonne Zhang · Viola",
+                eticketNote: "E-tickets will be available for registration 24 hours before the start of the performance via the Academy e-Ticketing System",
+                prevPage: "← Repertoire",
+                nextPage: "my.es.mi →"
+            },
+            zh: {
+                backHome: "返回首頁",
+                recitalKicker: "✦ 中提琴獨奏會節目單",
+                recitalTitle: "Yvonne Zhang · 中提琴獨奏會",
+                eticketNote: "電子門票將於演出開始前 24 小時透過演藝學院電子票務系統（Academy e-Ticketing System）開放登記",
+                prevPage: "← 曲目與影音",
+                nextPage: "my.es.mi →"
+            },
+            de: {
+                backHome: "Startseite",
+                recitalKicker: "✦ VIOLA-REZITAL PROGRAMM",
+                recitalTitle: "Yvonne Zhang · Viola",
+                eticketNote: "E-Tickets sind 24 Stunden vor Beginn der Aufführung über das Academy e-Ticketing System zur Registrierung verfügbar",
+                prevPage: "← Repertoire",
+                nextPage: "my.es.mi →"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function applyLanguageText(lang) {
+            currentLang = lang;
+            localStorage.setItem('yvonneSiteLang', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function setLanguage(lang, animate = true) {
+            if (!animate || lang === currentLang) {
+                applyLanguageText(lang);
+                return;
+            }
+            document.body.classList.add('lang-fading');
+            setTimeout(() => {
+                applyLanguageText(lang);
+                document.body.classList.remove('lang-fading');
+            }, 240);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('yvonneSiteLang') || 'en';
+            setLanguage(savedLang, false);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Yvonne Zhang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink-primary: #2a2420;
+            --ink-muted: #52473f;
+            --glass-light: rgba(252, 249, 245, 0.84);
+            --glass-card: rgba(252, 249, 245, 0.78);
+            --cream-solid: #fcf9f5;
+            --accent-sage: #4c5c4e;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            min-height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink-primary);
+            overflow-x: hidden;
+        }
+
+        /* ==================== 語言切換淡出淡入動畫 ==================== */
+        [data-i18n] {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .lang-fading [data-i18n] {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+
+        /* ==================== 固定模糊背景圖層（hero.jpg） ==================== */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: url('hero.jpg') center center / cover no-repeat;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: rgba(248, 244, 238, 0.58);
+            backdrop-filter: blur(11px);
+            -webkit-backdrop-filter: blur(11px);
+            pointer-events: none;
+        }
+
+        /* ==================== 頂部導覽列 ==================== */
+        .top-bar {
+            position: fixed;
+            top: 1.1rem;
+            left: 1.4rem;
+            right: 1.4rem;
+            z-index: 200;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+        .back-home-btn,
+        .lang-switcher {
+            pointer-events: auto;
+        }
+
+        .back-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--glass-light);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.2px solid var(--ink-primary);
+            border-radius: 999px;
+            padding: 0.38rem 0.9rem;
+            text-decoration: none;
+            color: var(--ink-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .back-home-btn:hover {
+            background: var(--ink-primary);
+            color: var(--cream-solid);
+        }
+
+        .top-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: var(--glass-light);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.2px solid var(--ink-primary);
+            border-radius: 999px;
+            padding: 0.18rem 0.32rem;
+            gap: 0.12rem;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.22rem 0.5rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .lang-btn:hover {
+            background: rgba(42, 36, 32, 0.1);
+        }
+        .lang-btn.active {
+            background: var(--ink-primary);
+            color: var(--cream-solid);
+        }
+
+        /* 純展示 Logo，無跳轉、無點擊效果 */
+        .corner-logo {
+            display: block;
+            width: 42px;
+            height: auto;
+            opacity: 0.94;
+            pointer-events: none;
+            user-select: none;
+        }
+        .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==================== 主內容區塊 ==================== */
+        .page-wrapper {
+            min-height: 100vh;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 5.2rem 2.2rem 2.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2.2rem;
+        }
+
+        .page-header {
+            text-align: center;
+        }
+        .page-kicker {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.3rem;
+        }
+        .page-title {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: clamp(2rem, 3.4vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--ink-primary);
+        }
+
+        /* ==================== 雙欄排版：左側直接聯絡資訊 — 右側邀約洽詢表單 ==================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.98fr;
+            gap: 2.4rem;
+            align-items: start;
+        }
+
+        .info-panel {
+            padding: 0.4rem 0.2rem;
+        }
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.34rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(42, 36, 32, 0.35);
+            background: rgba(252, 249, 245, 0.65);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--ink-primary);
+            margin-bottom: 1.1rem;
+        }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-sage);
+        }
+        .info-intro {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: clamp(1.12rem, 1.35vw, 1.28rem);
+            font-weight: 600;
+            line-height: 1.65;
+            color: var(--ink-primary);
+            margin-bottom: 1.7rem;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .contact-item {
+            padding-bottom: 1.05rem;
+            border-bottom: 1px solid rgba(42, 36, 32, 0.16);
+        }
+        .contact-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .contact-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.35rem;
+        }
+        .contact-value-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .contact-value,
+        .contact-link {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.24rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            text-decoration: none;
+            line-height: 1.45;
+            transition: opacity 0.2s ease;
+        }
+        .contact-link:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .ig-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.32rem;
+        }
+        .ig-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        .ig-role {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--ink-primary);
+            border-radius: 999px;
+            padding: 0.2rem 0.68rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background: var(--ink-primary);
+            color: var(--cream-solid);
+        }
+        .copy-btn.copied {
+            background: var(--accent-sage);
+            border-color: var(--accent-sage);
+            color: #ffffff;
+        }
+
+        /* ==================== 右側圓角虛線邊框邀約卡片 ==================== */
+        .inquiry-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px dashed rgba(42, 36, 32, 0.48);
+            border-radius: 22px;
+            padding: 1.8rem 1.85rem;
+            box-shadow: 0 14px 32px rgba(42, 36, 32, 0.08);
+        }
+        .card-heading {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 0.3rem;
+        }
+        .card-sub {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 0.95rem;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--ink-primary);
+            margin-bottom: 0.35rem;
+        }
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(42, 36, 32, 0.28);
+            border-radius: 11px;
+            padding: 0.62rem 0.85rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            color: var(--ink-primary);
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--ink-primary);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .form-textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 0.35rem;
+            background: var(--ink-primary);
+            color: var(--cream-solid);
+            border: none;
+            border-radius: 999px;
+            padding: 0.75rem 1.2rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        .submit-btn:hover {
+            opacity: 0.88;
+        }
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        /* ==================== 底部頁面導覽 ==================== */
+        .page-footer {
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(42, 36, 32, 0.22);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-footer a {
+            text-decoration: none;
+            color: var(--ink-primary);
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+        .page-footer a:hover {
+            opacity: 0.68;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .ornament-stars {
+            letter-spacing: 0.35em;
+            color: var(--ink-muted);
+            font-size: 0.85rem;
+            user-select: none;
+        }
+
+        html[lang="zh-Hant"] .info-intro {
+            font-size: clamp(1rem, 1.18vw, 1.14rem);
+            line-height: 1.78;
+        }
+
+        @media (orientation: landscape) and (max-width: 960px) {
+            .page-wrapper {
+                padding: 4.4rem 1.4rem 1.8rem;
+                gap: 1.5rem;
+            }
+            .contact-grid {
+                gap: 1.5rem;
+            }
+            .inquiry-card {
+                padding: 1.35rem 1.4rem;
+            }
+        }
+
+        @media (orientation: portrait) {
+            .top-bar {
+                top: 0.9rem;
+                left: 0.9rem;
+                right: 0.9rem;
+            }
+            .corner-logo {
+                width: 36px;
+            }
+            .page-wrapper {
+                max-width: 560px;
+                padding: 4.8rem 1.35rem 2.5rem;
+                gap: 1.8rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="index.html" class="back-home-btn">
+            <span>←</span>
+            <span data-i18n="backHome">Home</span>
+        </a>
+
+        <div class="top-right-controls">
+            <div class="lang-switcher" role="group" aria-label="Language Switcher">
+                <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">繁</button>
+                <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
+            </div>
+
+            <div class="corner-logo">
+                <img src="logo.png" alt="YJ Logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper">
+        <div class="page-header">
+            <div class="page-kicker" data-i18n="pageKicker">✦ PERFORMANCES · GIGS · COMMISSIONS</div>
+            <h1 class="page-title" data-i18n="pageTitle">Get in Touch</h1>
+        </div>
+
+        <section class="contact-grid">
+            <!-- 左側：演出邀約與直接聯絡資訊 -->
+            <div class="info-panel">
+                <div class="availability-badge">
+                    <span class="status-dot"></span>
+                    <span data-i18n="gigBadge">Open for Viola &amp; Violin Gigs</span>
+                </div>
+
+                <p class="info-intro" data-i18n="infoIntro">
+                    Available for solo recitals, chamber music, orchestral engagements, opera house projects, and pop concerts on both viola and violin. For custom design commissions, feel free to send a DM directly to @my.es.mi.
+                </p>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="contact-label" data-i18n="labelEmail">EMAIL</div>
+                        <div class="contact-value-row">
+                            <a href="mailto:venus20050215@gmail.com" class="contact-link">venus20050215@gmail.com</a>
+                            <button type="button" class="copy-btn" id="copyEmailBtn" onclick="copyEmail()" data-i18n="copyBtn">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-label" data-i18n="labelSocial">INSTAGRAM</div>
+                        <div class="ig-stack">
+                            <div class="ig-row">
+                                <a href="https://www.instagram.com/vvvenus3/" target="_blank" rel="noopener" class="contact-link">@vvvenus3 ↗</a>
+                                <span class="ig-role" data-i18n="igMusicRole">— Viola &amp; Violin Performance</span>
+                            </div>
+                            <div class="ig-row">
+                                <a href="https://www.instagram.com/my.es.mi/" target="_blank" rel="noopener" class="contact-link">@my.es.mi ↗</a>
+                                <span class="ig-role" data-i18n="igDesignRole">— Welcome to DM for design commissions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-label" data-i18n="labelAddress">ADDRESS · HONG KONG</div>
+                        <div class="contact-value">Tung Street No. 41–43, Sheung Wan, Hong Kong</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：快速演出邀約與聯絡卡片 -->
+            <div class="inquiry-card">
+                <h2 class="card-heading" data-i18n="formTitle">Gig &amp; Booking Inquiry</h2>
+                <p class="card-sub" data-i18n="formSub">Select your inquiry type below to draft an email directly to Yvonne.</p>
+
+                <form onsubmit="sendInquiryEmail(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="senderName" data-i18n="fieldName">Your Name / Organization</label>
+                        <input type="text" id="senderName" class="form-input" required placeholder="e.g. Hong Kong Chamber Series">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="gigType" data-i18n="fieldType">Inquiry Type</label>
+                        <select id="gigType" class="form-select">
+                            <option value="Solo / Chamber Performance" data-i18n="optSoloChamber">Solo / Chamber Music (Viola &amp; Violin)</option>
+                            <option value="Orchestral / Opera House Engagement" data-i18n="optOrchOpera">Orchestral / Opera House Engagement</option>
+                            <option value="Pop Concert / Live Session" data-i18n="optPop">Pop Concert / Live Performance</option>
+                            <option value="Design Commission" data-i18n="optDesign">Design Commission</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="gigDetails" data-i18n="fieldMessage">Date, Venue &amp; Details</label>
+                        <textarea id="gigDetails" class="form-textarea" required placeholder="Share your event date, repertoire needs, or commission details..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" data-i18n="submitBtn">Compose Email →</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <a href="design.html" data-i18n="prevPage">← my.es.mi Design</a>
+            <span class="ornament-stars">✦ ✦ ✦</span>
+            <a href="index.html" data-i18n="nextPage">Back to Home →</a>
+        </footer>
+    </main>
+
+    <script>
+        const translations = {
+            en: {
+                backHome: "Home",
+                pageKicker: "✦ PERFORMANCES · GIGS · COMMISSIONS",
+                pageTitle: "Get in Touch",
+                gigBadge: "Open for Viola & Violin Gigs",
+                infoIntro: "Available for solo recitals, chamber music, orchestral engagements, opera house projects, and pop concerts on both viola and violin. For custom design commissions, feel free to send a DM directly to @my.es.mi.",
+                labelEmail: "EMAIL",
+                copyBtn: "Copy",
+                copiedBtn: "Copied ✓",
+                labelSocial: "INSTAGRAM",
+                igMusicRole: "— Viola & Violin Performance",
+                igDesignRole: "— Welcome to DM for design commissions",
+                labelAddress: "ADDRESS · HONG KONG",
+                formTitle: "Gig & Booking Inquiry",
+                formSub: "Select your inquiry type below to draft an email directly to Yvonne.",
+                fieldName: "Your Name / Organization",
+                fieldType: "Inquiry Type",
+                optSoloChamber: "Solo / Chamber Music (Viola & Violin)",
+                optOrchOpera: "Orchestral / Opera House Engagement",
+                optPop: "Pop Concert / Live Performance",
+                optDesign: "Design Commission",
+                fieldMessage: "Date, Venue & Details",
+                submitBtn: "Compose Email →",
+                prevPage: "← my.es.mi Design",
+                nextPage: "Back to Home →"
+            },
+            zh: {
+                backHome: "返回首頁",
+                pageKicker: "✦ 演出邀約 · 客席合作 · 設計約稿",
+                pageTitle: "聯絡與邀約",
+                gigBadge: "開放中提琴（Viola）與小提琴（Violin）演出邀約",
+                infoIntro: "歡迎洽談中提琴（Viola）與小提琴（Violin）之獨奏（Solo）、室內樂（Chamber）、交響樂團（Orchestra）、歌劇院（Opera House）及流行音樂會（Pop Concert）演出邀約；如有設計約稿需求，歡迎直接私訊 @my.es.mi。",
+                labelEmail: "電子郵箱",
+                copyBtn: "複製",
+                copiedBtn: "已複製 ✓",
+                labelSocial: "INSTAGRAM",
+                igMusicRole: "— 中提琴與小提琴演出",
+                igDesignRole: "— 如有設計約稿歡迎直接 DM",
+                labelAddress: "聯絡地址 · 香港",
+                formTitle: "演出與約稿快速洽詢",
+                formSub: "選擇合作類型與活動資訊，系統將自動為您開啟郵件草稿。",
+                fieldName: "您的姓名 / 機構名稱",
+                fieldType: "邀約類型",
+                optSoloChamber: "獨奏 / 室內樂演出（Viola & Violin）",
+                optOrchOpera: "交響樂團 / 歌劇院客席演出",
+                optPop: "流行音樂會 / 現場演出（Pop Concert）",
+                optDesign: "設計約稿洽詢",
+                fieldMessage: "演出日期、地點與細節說明",
+                submitBtn: "建立邀約郵件 →",
+                prevPage: "← my.es.mi 設計",
+                nextPage: "回到首頁 →"
+            },
+            de: {
+                backHome: "Startseite",
+                pageKicker: "✦ KONZERTE · ENGAGEMENTS · AUFTRAGSENTWÜRFE",
+                pageTitle: "Kontakt",
+                gigBadge: "Offen für Viola- & Violin-Engagements",
+                infoIntro: "Verfügbar für Solorezitale, Kammermusik, Orchester- und Opernhaus-Engagements sowie Pop-Konzerte auf Viola und Violine. Für individuelle Design-Aufträge schreiben Sie gerne direkt eine DM an @my.es.mi.",
+                labelEmail: "E-MAIL",
+                copyBtn: "Kopieren",
+                copiedBtn: "Kopiert ✓",
+                labelSocial: "INSTAGRAM",
+                igMusicRole: "— Viola & Violine",
+                igDesignRole: "— Design-Aufträge gerne per DM",
+                labelAddress: "ADRESSE · HONGKONG",
+                formTitle: "Konzert- & Projektanfrage",
+                formSub: "Wählen Sie die Art Ihrer Anfrage, um direkt eine E-Mail an Yvonne zu verfassen.",
+                fieldName: "Ihr Name / Organisation",
+                fieldType: "Art der Anfrage",
+                optSoloChamber: "Solo / Kammermusik (Viola & Violine)",
+                optOrchOpera: "Orchester- / Opernhaus-Engagement",
+                optPop: "Pop-Konzert / Live-Auftritt",
+                optDesign: "Design-Auftrag",
+                fieldMessage: "Datum, Ort & Details",
+                submitBtn: "E-Mail verfassen →",
+                prevPage: "← my.es.mi Design",
+                nextPage: "Zur Startseite →"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function applyLanguageText(lang) {
+            currentLang = lang;
+            localStorage.setItem('yvonneSiteLang', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function setLanguage(lang, animate = true) {
+            if (!animate || lang === currentLang) {
+                applyLanguageText(lang);
+                return;
+            }
+            document.body.classList.add('lang-fading');
+            setTimeout(() => {
+                applyLanguageText(lang);
+                document.body.classList.remove('lang-fading');
+            }, 240);
+        }
+
+        function copyEmail() {
+            const email = "venus20050215@gmail.com";
+            const btn = document.getElementById("copyEmailBtn");
+            navigator.clipboard.writeText(email).then(() => {
+                btn.classList.add("copied");
+                btn.textContent = translations[currentLang].copiedBtn;
+                setTimeout(() => {
+                    btn.classList.remove("copied");
+                    btn.textContent = translations[currentLang].copyBtn;
+                }, 2000);
+            });
+        }
+
+        function sendInquiryEmail(e) {
+            e.preventDefault();
+            const name = document.getElementById("senderName").value.trim();
+            const type = document.getElementById("gigType").value;
+            const details = document.getElementById("gigDetails").value.trim();
+
+            const subject = encodeURIComponent(`[${type}] Inquiry from ${name}`);
+            const body = encodeURIComponent(
+                `Hello Yvonne,\n\n` +
+                `Name / Organization: ${name}\n` +
+                `Inquiry Type: ${type}\n\n` +
+                `Details:\n${details}\n\n` +
+                `Best regards,\n${name}`
+            );
+            window.location.href = `mailto:venus20050215@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('yvonneSiteLang') || 'en';
+            setLanguage(savedLang, false);
+        });
+    </script>
+</body>
+</html>

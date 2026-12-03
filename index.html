@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yvonne Zhang | Violist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-overlay: rgba(88, 156, 86, 0.72);
+            --ink-dark: #253d24;
+            --ink-muted: #2e4b2d;
+            --hover-light: #f4f7f2;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink-dark);
+            overflow-x: hidden;
+        }
+
+        /* ==================== 語言切換淡出淡入動畫 ==================== */
+        [data-i18n] {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .lang-fading [data-i18n] {
+            opacity: 0;
+            transform: translateY(3px);
+        }
+
+        /* ==================== 右上角語言切換器 + Logo ==================== */
+        .top-right-controls {
+            position: fixed;
+            top: 1.4rem;
+            right: 1.8rem;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1.2px solid var(--ink-dark);
+            border-radius: 999px;
+            padding: 0.2rem 0.35rem;
+            gap: 0.15rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.25rem 0.55rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(37, 61, 36, 0.12);
+        }
+
+        .lang-btn.active {
+            background: var(--ink-dark);
+            color: var(--hover-light);
+        }
+
+        /* 純展示 Logo，無跳轉、無 hover、無點擊效果 */
+        .corner-logo {
+            display: block;
+            width: 46px;
+            height: auto;
+            opacity: 0.92;
+            pointer-events: none;
+            user-select: none;
+        }
+        .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==================== 主版面與固定背景層 ==================== */
+        .full-hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* 獨立固定背景圖層：永遠鎖定視窗大小，切換任何語言都絕不縮放或位移 */
+        .full-hero::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('hero.jpg') center center / cover no-repeat;
+            pointer-events: none;
+        }
+
+        .hero-left-clear {
+            min-height: 45vh;
+        }
+
+        /* 右半邊半透明綠色區塊：圓角 + 距離螢幕邊緣約 0.5mm（5px） */
+        .hero-right-green {
+            background-color: var(--green-overlay);
+            backdrop-filter: blur(2.5px);
+            -webkit-backdrop-filter: blur(2.5px);
+            border-radius: 26px;
+            margin: 5px 5px 5px 0;
+            min-height: calc(100vh - 10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4.8rem 3.5rem 2rem;
+            position: relative;
+            box-shadow: 0 12px 32px rgba(24, 34, 20, 0.14);
+        }
+
+        .editorial-box {
+            width: 100%;
+            max-width: 520px;
+            border: 1.5px solid var(--ink-dark);
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .box-top {
+            padding: 2.2rem 2.2rem 1.8rem;
+            border-bottom: 1.5px solid var(--ink-dark);
+        }
+        .box-top h1 {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+            font-weight: 600;
+            line-height: 1.15;
+            color: var(--ink-dark);
+            margin-bottom: 1rem;
+        }
+        .quote-text {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(0.98rem, 1.2vw, 1.15rem);
+            line-height: 1.5;
+            color: var(--ink-dark);
+            margin-bottom: 0.9rem;
+        }
+        .quote-author {
+            text-align: right;
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--ink-dark);
+        }
+        .box-bottom {
+            padding: 1.6rem 2.2rem;
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 1.2rem;
+            align-items: center;
+            min-height: 240px;
+        }
+        .star-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0.3rem 0;
+            color: var(--ink-dark);
+            font-size: 0.95rem;
+            user-select: none;
+        }
+        .page-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .page-nav-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.58rem 0.9rem;
+            border-bottom: 1px solid rgba(37, 61, 36, 0.35);
+            text-decoration: none;
+            color: var(--ink-dark);
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: all 0.25s ease;
+        }
+        .page-nav-list a span.arrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1rem;
+            transition: transform 0.25s ease;
+        }
+        .page-nav-list a:hover {
+            background-color: var(--ink-dark);
+            color: var(--hover-light);
+            padding-left: 1.2rem;
+        }
+        .page-nav-list a:hover span.arrow {
+            transform: translateX(4px);
+        }
+
+        /* ==================== 不同語言的適中字級微調 ==================== */
+        html[lang="zh-Hant"] .box-top h1 {
+            font-size: clamp(1.9rem, 3vw, 2.85rem);
+            line-height: 1.24;
+            letter-spacing: 0.02em;
+        }
+        html[lang="zh-Hant"] .quote-text {
+            font-style: normal;
+            font-size: clamp(0.92rem, 1.08vw, 1.05rem);
+            line-height: 1.65;
+        }
+        html[lang="zh-Hant"] .quote-author {
+            font-size: 0.88rem;
+        }
+        html[lang="zh-Hant"] .page-nav-list a {
+            font-size: 1.14rem;
+            letter-spacing: 0.05em;
+        }
+
+        html[lang="de"] .box-top h1 {
+            font-size: clamp(2.05rem, 3.3vw, 3.15rem);
+        }
+        html[lang="de"] .page-nav-list a {
+            font-size: 1.22rem;
+        }
+
+        /* ==================== 右下角 IG & Email 按鈕 ==================== */
+        .bottom-icons {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.2rem;
+        }
+        .icon-trigger-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--ink-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .icon-trigger-btn:hover {
+            background: rgba(37, 61, 36, 0.16);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 彈出視窗（IG 雙帳號 / Gmail & Mail 彈窗樣式） ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(24, 34, 20, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        .modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-card {
+            background: var(--hover-light);
+            border: 1.5px solid var(--ink-dark);
+            width: 100%;
+            max-width: 430px;
+            padding: 1.8rem 1.75rem 1.65rem;
+            position: relative;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.22s ease;
+        }
+        @keyframes popIn {
+            from { transform: translateY(10px) scale(0.97); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .modal-close {
+            position: absolute;
+            top: 0.9rem;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            font-size: 1.35rem;
+            line-height: 1;
+            color: var(--ink-dark);
+            cursor: pointer;
+            padding: 0.2rem 0.4rem;
+        }
+        .modal-kicker {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 0.35rem;
+        }
+        .modal-title {
+            font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 1.1rem;
+        }
+
+        .ig-account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .ig-account-item {
+            background: rgba(88, 156, 86, 0.13);
+            border: 1px solid rgba(37, 61, 36, 0.3);
+            padding: 0.85rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .ig-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .ig-handle {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            user-select: all;
+        }
+        .ig-sublabel {
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-top: 0.15rem;
+        }
+        .ig-item-actions {
+            display: flex;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .handle-box {
+            background: rgba(88, 156, 86, 0.14);
+            border: 1px solid rgba(37, 61, 36, 0.3);
+            padding: 0.8rem 1rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            text-align: center;
+            margin-bottom: 0.55rem;
+            user-select: all;
+            word-break: break-all;
+        }
+        .modal-hint {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            text-align: center;
+            margin-bottom: 1.05rem;
+        }
+        .email-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.55rem;
+        }
+
+        .modal-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.55rem 0.75rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.4px solid var(--ink-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .modal-btn-outline {
+            background: transparent;
+            color: var(--ink-dark);
+        }
+        .modal-btn-outline:hover {
+            background: rgba(37, 61, 36, 0.1);
+        }
+        .modal-btn-solid {
+            background: var(--ink-dark);
+            color: var(--hover-light);
+        }
+        .modal-btn-solid:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 860px) {
+            .top-right-controls {
+                top: 0.9rem;
+                right: 1rem;
+                gap: 0.65rem;
+            }
+            .corner-logo {
+                width: 38px;
+            }
+            .full-hero {
+                grid-template-columns: 1fr;
+            }
+            .full-hero::before {
+                background-position: 32% center;
+            }
+            .hero-left-clear {
+                min-height: 46vh;
+            }
+            .hero-right-green {
+                margin: 5px;
+                min-height: auto;
+                border-radius: 22px;
+                padding: 2.2rem 1.4rem 2.2rem;
+            }
+            .box-top, .box-bottom {
+                padding: 1.5rem;
+            }
+            .ig-account-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .ig-item-actions {
+                width: 100%;
+            }
+            .ig-item-actions .modal-btn {
+                flex: 1;
+            }
+            .email-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 右上角語言切換 + 個人 Logo（純展示，無點擊跳轉） -->
+    <div class="top-right-controls">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+            <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" data-lang="zh" onclick="setLanguage('zh')">繁</button>
+            <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">DE</button>
+        </div>
+
+        <div class="corner-logo">
+            <img src="logo.png" alt="YJ Logo">
+        </div>
+    </div>
+
+    <main class="full-hero">
+        <div class="hero-left-clear" aria-hidden="true"></div>
+        <section class="hero-right-green">
+            <div class="editorial-box">
+                <div class="box-top">
+                    <h1 data-i18n="heroTitle">Hi, I'm Yvonne.<br>I'm a violist</h1>
+                    <p class="quote-text" data-i18n="quoteText">"Without music, life would be a mistake... and even the angels would not find words for their love, but must speak in melodies."</p>
+                    <p class="quote-author" data-i18n="quoteAuthor">— adapted from Friedrich Nietzsche</p>
+                </div>
+                <div class="box-bottom">
+                    <div class="star-column" aria-hidden="true">
+                        <span>✦</span>
+                        <span>✦</span>
+                        <span>✦</span>
+                        <span>✦</span>
+                        <span>✦</span>
+                    </div>
+                    <ul class="page-nav-list">
+                        <li>
+                            <a href="biography.html">
+                                <span data-i18n="navBio">Biography</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="repertoire.html">
+                                <span data-i18n="navRep">Repertoire &amp; Media</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="concerts.html">
+                                <span data-i18n="navConcerts">Upcoming Concerts</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="design.html">
+                                <span data-i18n="navDesign">my.es.mi · Design</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                <span data-i18n="navContact">Contact &amp; Booking</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右下角 IG & 信封按鈕 -->
+            <div class="bottom-icons">
+                <button type="button" class="icon-trigger-btn" onclick="openModal('igModal')" aria-label="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-trigger-btn" onclick="openModal('gmailModal')" aria-label="Email">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2-.5 7.8 5.85L19.8 5H4.2Zm15.8 2.3-7.4 5.55a1 1 0 0 1-1.2 0L4 7.3v11.2c0 .28.22.5.5.5h15a.5.5 0 0 0 .5-.5V7.3Z"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== Instagram 雙帳號彈窗 ==================== -->
+    <div id="igModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'igModal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" onclick="closeModal('igModal')" aria-label="Close">×</button>
+            <div class="modal-kicker">✦ INSTAGRAM</div>
+            <h2 class="modal-title" data-i18n="igModalTitle">Follow on Instagram</h2>
+
+            <div class="ig-account-list">
+                <div class="ig-account-item">
+                    <div class="ig-info">
+                        <span id="igHandle1" class="ig-handle">@vvvenus</span>
+                        <span class="ig-sublabel" data-i18n="igLabelMusic">music</span>
+                    </div>
+                    <div class="ig-item-actions">
+                        <button type="button" id="copyIg1Btn" class="modal-btn modal-btn-outline" onclick="copyText('igHandle1', 'copyIg1Btn')" data-i18n="copyBtn">Copy</button>
+                        <a href="https://www.instagram.com/vvvenus/" target="_blank" rel="noopener" class="modal-btn modal-btn-solid" data-i18n="visitBtn">Open IG</a>
+                    </div>
+                </div>
+
+                <div class="ig-account-item">
+                    <div class="ig-info">
+                        <span id="igHandle2" class="ig-handle">@my.es.mi</span>
+                        <span class="ig-sublabel" data-i18n="igLabelDesign">design brand</span>
+                    </div>
+                    <div class="ig-item-actions">
+                        <button type="button" id="copyIg2Btn" class="modal-btn modal-btn-outline" onclick="copyText('igHandle2', 'copyIg2Btn')" data-i18n="copyBtn">Copy</button>
+                        <a href="https://www.instagram.com/my.es.mi/" target="_blank" rel="noopener" class="modal-btn modal-btn-solid" data-i18n="visitBtn">Open IG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Email (Gmail / Mail) 彈窗 ==================== -->
+    <div id="gmailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'gmailModal')">
+        <div class="modal-card" role="dialog" aria-modal="true">
+            <button type="button" class="modal-close" onclick="closeModal('gmailModal')" aria-label="Close">×</button>
+            <div class="modal-kicker">✦ EMAIL CONTACT</div>
+            <h2 class="modal-title" data-i18n="gmailModalTitle">Get in Touch</h2>
+            <div id="gmailAddressText" class="handle-box">venus20050215@gmail.com</div>
+            <p class="modal-hint" data-i18n="emailHint">Choose to open with Gmail or your default Mail app</p>
+            <div class="email-actions">
+                <button type="button" id="copyGmailBtn" class="modal-btn modal-btn-outline" onclick="copyText('gmailAddressText', 'copyGmailBtn')" data-i18n="copyEmailBtn">Copy</button>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=venus20050215@gmail.com" target="_blank" rel="noopener" class="modal-btn modal-btn-solid" data-i18n="openGmailBtn">Gmail</a>
+                <a href="mailto:venus20050215@gmail.com" class="modal-btn modal-btn-solid" data-i18n="openMailBtn">Mail App</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                heroTitle: "Hi, I'm Yvonne.<br>I'm a violist",
+                quoteText: '"Without music, life would be a mistake... and even the angels would not find words for their love, but must speak in melodies."',
+                quoteAuthor: "— adapted from Friedrich Nietzsche",
+                navBio: "Biography",
+                navRep: "Repertoire & Media",
+                navConcerts: "Upcoming Concerts",
+                navDesign: "my.es.mi · Design",
+                navContact: "Contact & Booking",
+                igModalTitle: "Follow on Instagram",
+                igLabelMusic: "music",
+                igLabelDesign: "design brand",
+                copyBtn: "Copy",
+                visitBtn: "Open IG",
+                gmailModalTitle: "Get in Touch",
+                emailHint: "Choose to open with Gmail or your default Mail app",
+                copyEmailBtn: "Copy",
+                openGmailBtn: "Gmail",
+                openMailBtn: "Mail App",
+                copiedText: "Copied ✓"
+            },
+            zh: {
+                heroTitle: "你好，我是 Yvonne。<br>一名中提琴演奏家",
+                quoteText: "「沒有音樂，生命將是一場錯誤……就連天使也找不到言語來表達愛意，而必須以旋律傾訴。」",
+                quoteAuthor: "—— 改寫自弗里德里希·尼采（Friedrich Nietzsche）",
+                navBio: "個人簡介",
+                navRep: "曲目與影音",
+                navConcerts: "近期音樂會",
+                navDesign: "my.es.mi · 設計品牌",
+                navContact: "聯絡與演出邀約",
+                igModalTitle: "追蹤 Instagram 帳號",
+                igLabelMusic: "music · 音樂日常",
+                igLabelDesign: "design brand · 設計品牌",
+                copyBtn: "複製",
+                visitBtn: "前往 IG",
+                gmailModalTitle: "電子郵件聯絡",
+                emailHint: "請選擇跳轉至 Gmail 網頁或開啟內建 Mail 應用程式",
+                copyEmailBtn: "複製信箱",
+                openGmailBtn: "跳轉 Gmail",
+                openMailBtn: "開啟 Mail",
+                copiedText: "已複製 ✓"
+            },
+            de: {
+                heroTitle: "Hallo, ich bin Yvonne.<br>Ich bin Bratschistin",
+                quoteText: "„Ohne Musik wäre das Leben ein Irrtum … und selbst die Engel fänden keine Worte für ihre Liebe, sondern müssten in Melodien sprechen.“",
+                quoteAuthor: "— frei nach Friedrich Nietzsche",
+                navBio: "Biografie",
+                navRep: "Repertoire & Medien",
+                navConcerts: "Kommende Konzerte",
+                navDesign: "my.es.mi · Design",
+                navContact: "Kontakt & Buchung",
+                igModalTitle: "Auf Instagram folgen",
+                igLabelMusic: "music",
+                igLabelDesign: "design brand",
+                copyBtn: "Kopieren",
+                visitBtn: "Öffnen",
+                gmailModalTitle: "Kontakt per E-Mail",
+                emailHint: "Wählen Sie Gmail oder Ihre Standard-Mail-App zum Öffnen",
+                copyEmailBtn: "Kopieren",
+                openGmailBtn: "Gmail",
+                openMailBtn: "Mail-App",
+                copiedText: "Kopiert ✓"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function applyLanguageText(lang) {
+            currentLang = lang;
+            localStorage.setItem('yvonneSiteLang', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function setLanguage(lang, animate = true) {
+            if (!animate || lang === currentLang) {
+                applyLanguageText(lang);
+                return;
+            }
+            document.body.classList.add('lang-fading');
+            setTimeout(() => {
+                applyLanguageText(lang);
+                document.body.classList.remove('lang-fading');
+            }, 240);
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('open');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('open');
+        }
+
+        function closeModalOnBackdrop(event, id) {
+            if (event.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        function copyText(textElementId, btnId) {
+            const text = document.getElementById(textElementId).innerText.trim();
+            const btn = document.getElementById(btnId);
+            const originalKey = btn.getAttribute('data-i18n');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text);
+            } else {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+            }
+
+            btn.innerText = translations[currentLang].copiedText;
+            setTimeout(() => {
+                btn.innerText = translations[currentLang][originalKey];
+            }, 1800);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('yvonneSiteLang') || 'en';
+            setLanguage(savedLang, false);
+        });
+    </script>
+</body>
+</html>

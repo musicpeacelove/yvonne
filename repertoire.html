@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repertoire &amp; Media | Yvonne Zhang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --olive-bg: #648b3b;
+            --olive-bg-deep: #4d6e2c;
+            --lime-accent: #c5d96f;
+            --ink-dark: #182214;
+            --white-pure: #ffffff;
+            --dotted-line: rgba(24, 34, 20, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--olive-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink-dark);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        /* ==================== 右上角個人 Logo ==================== */
+        .corner-logo {
+            position: fixed;
+            top: 1.4rem;
+            right: 1.8rem;
+            z-index: 200;
+            display: block;
+            width: 46px;
+            height: auto;
+            opacity: 0.92;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .corner-logo:hover {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        .corner-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==================== 頂部導覽列 ==================== */
+        .top-nav {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 1.6rem 3rem 0.9rem;
+            padding-right: 5.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            color: var(--white-pure);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 0.3rem 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            transition: all 0.25s ease;
+        }
+
+        .back-home:hover {
+            background-color: var(--white-pure);
+            color: var(--ink-dark);
+        }
+
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.3rem;
+            list-style: none;
+        }
+
+        .sub-nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+            border-bottom: 1.5px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sub-nav a:hover,
+        .sub-nav a.active {
+            color: var(--lime-accent);
+            border-bottom-color: var(--lime-accent);
+            font-weight: 600;
+        }
+
+        /* ==================== Repertoire 子分類切換列（Solo / Contemporary） ==================== */
+        .category-bar {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.6rem 3rem 0.4rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+
+        .category-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: rgba(255, 255, 255, 0.75);
+            margin-right: 0.2rem;
+        }
+
+        .cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 1.1rem;
+            border: 1.5px solid var(--lime-accent);
+            border-radius: 999px;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: var(--white-pure);
+            background: rgba(24, 34, 20, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .cat-pill span.star {
+            color: var(--lime-accent);
+            font-size: 0.85rem;
+        }
+
+        .cat-pill:hover {
+            background-color: var(--lime-accent);
+            color: var(--ink-dark);
+            transform: translateY(-1px);
+        }
+
+        .cat-pill:hover span.star {
+            color: var(--ink-dark);
+        }
+
+        /* ==================== 滿版背景分段控制 ==================== */
+        .work-band {
+            width: 100%;
+            background-color: var(--olive-bg);
+            scroll-margin-top: 1rem;
+        }
+
+        .work-band-deep {
+            width: 100%;
+            background-color: var(--olive-bg-deep);
+            scroll-margin-top: 1rem;
+        }
+
+        /* 每個區塊頂部的分類小標記 */
+        .section-category-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--lime-accent);
+            border-bottom: 1px solid rgba(197, 217, 111, 0.5);
+            padding-bottom: 0.25rem;
+            margin-bottom: 1.1rem;
+        }
+
+        /* ==================== 單首曲目完整展示區塊 ==================== */
+        .work-showcase {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2.4rem 3rem 4.8rem;
+        }
+
+        /* 上半部：左邊作曲家介紹 + 右邊影片與白字大標題 */
+        .work-top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.28fr;
+            gap: 3.5rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        /* 沒有影片時，讓右邊標題與左邊介紹底部對齊 */
+        .work-top-grid.no-video {
+            align-items: end;
+        }
+
+        /* 左上：高窄大寫黃綠色作曲家名字 + 緊接的作曲家簡介 */
+        .composer-bio-block {
+            padding-top: 0.2rem;
+            font-size: 0.98rem;
+            color: var(--ink-dark);
+            line-height: 1.62;
+        }
+
+        .work-band-deep .composer-bio-block,
+        .work-band-deep .note-subheading,
+        .work-band-deep .note-paragraph {
+            color: #11180e;
+        }
+
+        .composer-display-name {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+            line-height: 1;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--lime-accent);
+            margin-right: 0.45rem;
+            vertical-align: baseline;
+        }
+
+        /* 右上：16:9 YouTube 影片 + 右下方白色年份與大標題 */
+        .video-title-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #111;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            margin-bottom: 1.35rem;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .work-title-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            text-align: right;
+            color: var(--white-pure);
+        }
+
+        .work-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+        }
+
+        .work-main-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+            line-height: 1.05;
+        }
+
+        /* 下半部：雙欄式背景介紹（中間垂直虛線分隔） */
+        .work-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            padding-top: 0.5rem;
+        }
+
+        .note-col-left {
+            padding-right: 2.6rem;
+        }
+
+        .note-col-right {
+            padding-left: 2.6rem;
+            border-left: 2px dotted var(--dotted-line);
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .note-subheading {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            text-align: center;
+            margin-bottom: 1.15rem;
+        }
+
+        .note-paragraph {
+            font-size: 0.96rem;
+            color: var(--ink-dark);
+            line-height: 1.62;
+        }
+
+        /* ==================== 手機／平板自適應 ==================== */
+        @media (max-width: 860px) {
+            .corner-logo {
+                top: 1rem;
+                right: 1.1rem;
+                width: 38px;
+            }
+
+            .top-nav {
+                padding: 1.2rem 1.4rem 0.7rem;
+                padding-right: 4.2rem;
+                gap: 0.9rem;
+            }
+
+            .category-bar {
+                padding: 0.5rem 1.4rem 0.3rem;
+                gap: 0.65rem;
+            }
+
+            .work-showcase {
+                padding: 1.8rem 1.4rem 3.4rem;
+            }
+
+            .work-top-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+                margin-bottom: 2.2rem;
+            }
+
+            .work-title-row {
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .work-bottom-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .note-col-left {
+                padding-right: 0;
+            }
+
+            .note-col-right {
+                padding-left: 0;
+                padding-top: 1.5rem;
+                border-left: none;
+                border-top: 2px dotted var(--dotted-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 右上角 Logo -->
+    <a href="index.html" class="corner-logo" aria-label="Yvonne Zhang Home">
+        <img src="logo.png" alt="YJ Logo">
+    </a>
+
+    <!-- 頂部導覽列 -->
+    <nav class="top-nav" aria-label="Page Navigation">
+        <a href="index.html" class="back-home">← Home</a>
+        <ul class="sub-nav">
+            <li><a href="biography.html">Biography</a></li>
+            <li><a href="repertoire.html" class="active">Repertoire &amp; Media</a></li>
+            <li><a href="concerts.html">Upcoming Concerts</a></li>
+            <li><a href="contact.html">Contact &amp; Booking</a></li>
+        </ul>
+    </nav>
+
+    <!-- Repertoire 兩大分類快速跳轉列 -->
+    <div class="category-bar" aria-label="Repertoire Categories">
+        <span class="category-label">Categories:</span>
+        <a href="#solo" class="cat-pill"><span class="star">✦</span> Solo</a>
+        <a href="#contemporary" class="cat-pill"><span class="star">✦</span> Contemporary</a>
+    </div>
+
+    <!-- ==================== 分類 1：Solo（威尼亞夫斯基） ==================== -->
+    <div id="solo" class="work-band">
+        <section class="work-showcase">
+            <div class="work-top-grid no-video">
+                <!-- 左上：分類標記 + 黃綠色大寫作曲家名 + 簡介 -->
+                <div class="composer-bio-block">
+                    <div class="section-category-tag">01 · Solo Repertoire</div>
+                    <div>
+                        <span class="composer-display-name">HENRYK WIENIAWSKI</span>
+                        <span>(1835–1880) was a highly acclaimed Polish Romantic violinist, composer, and pedagogue, and a professor of violin at the St. Petersburg Conservatory and the Brussels Conservatory. As one of the greatest virtuosos in violin history and a successor to Niccolò Paganini, Henryk Wieniawski’s creative work focused on blending intense Romantic lyricism with extreme technical brilliance, and he is renowned worldwide for his innovative bow technique and signature "devil's staccato." His music frequently forges emotional connections between expressive melody, dazzling virtuosity, and Polish national dance rhythms, expanding the technical boundaries of the 19th-century violin repertoire.</span>
+                    </div>
+                </div>
+
+                <!-- 右上：白色年份與大標題 -->
+                <div class="video-title-column">
+                    <div class="work-title-row">
+                        <span class="work-year">(1862)</span>
+                        <h1 class="work-main-title">Caprice No. 4</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下半部：雙欄式背景介紹（中間垂直虛線分隔） -->
+            <div class="work-bottom-grid">
+                <div class="note-col-left">
+                    <h2 class="note-subheading">Creative Background and Concept</h2>
+                    <p class="note-paragraph">
+                        Étude-Caprice in A minor, Op. 18, No. 4 (performed here in a transcription for viola), originally composed in 1862, is a work specifically designed to bridge the gap between rigorous technical training and concert-hall artistry. Henryk Wieniawski revealed that this piece—along with the rest of the Op. 18 set—was originally written as a pedagogical work for two violins (a virtuoso solo part accompanied by a second violin) whilst he was teaching at the St. Petersburg Conservatory.
+                    </p>
+                </div>
+
+                <div class="note-col-right">
+                    <p class="note-paragraph">
+                        In this viola adaptation, the music preserves Wieniawski’s thrilling dialogue and demanding technical hurdles, shifting the dazzling high-register brilliance into the warm, resonant timbre of the viola. The work does not rely merely on dry mechanical repetition, but focuses entirely on crisp articulation, rhythmic vitality, and fiery Romantic expression, allowing violists to explore the virtuosic core of 19th-century string playing purely, without sacrificing musical charm.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== 分類 2：Contemporary（Ken Ueno） ==================== -->
+    <div id="contemporary" class="work-band-deep">
+        <section class="work-showcase">
+            <div class="work-top-grid">
+                <!-- 左上：分類標記 + 黃綠色大寫 KEN UENO + 作曲家簡介 -->
+                <div class="composer-bio-block">
+                    <div class="section-category-tag">02 · Contemporary</div>
+                    <div>
+                        <span class="composer-display-name">KEN UENO</span>
+                        <span>(born 1970) is a highly acclaimed Japanese-American composer, vocalist and sound artist, and a professor of music at the University of California, Berkeley (UC Berkeley). As a recipient of the Prix de Rome and the Berlin Prize, Ken Ueno's creative work has long focused on exploring the materiality of sound and the resonance of space, and he is renowned worldwide for his unique extended vocal techniques (such as throat singing, circular breathing and polyphonic singing). His music frequently forges cross-disciplinary connections between instruments, the body and architectural spaces, breaking down the academic boundaries of the traditional classical music establishment.</span>
+                    </div>
+                </div>
+
+                <!-- 右上：YouTube 影片 + (2018) Timbre Studies -->
+                <div class="video-title-column">
+                    <div class="video-frame">
+                        <iframe 
+                            src="https://www.youtube.com/embed/Gvkia3m6cyo" 
+                            title="Timbre Studies with the Contemporary and Intercultural Ensemble"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="work-title-row">
+                        <span class="work-year">(2018)</span>
+                        <h2 class="work-main-title">Timbre Studies</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下半部：雙欄式背景介紹 -->
+            <div class="work-bottom-grid">
+                <div class="note-col-left">
+                    <h3 class="note-subheading">Creative Background and Concept</h3>
+                    <p class="note-paragraph">
+                        Timbre Studies, composed in 2018, is a work specifically designed for open instrumentation. Ken Ueno revealed that this piece was originally written as a ‘pedagogical work’ for collaboration with student contemporary music ensembles whilst he was serving as an artist-in-residence at various university campuses.
+                    </p>
+                </div>
+
+                <div class="note-col-right">
+                    <p class="note-paragraph">
+                        In this piece, Ken Ueno has abandoned traditional fixed instrumentation, instead providing a framework in which any combination of instruments can participate. The work does not rely on complex pitch or harmonic melodies, but focuses entirely on texture, colour and imagination, allowing students and young musicians to explore the acoustic core of contemporary music purely, without the constraints of fixed instrumentation.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
